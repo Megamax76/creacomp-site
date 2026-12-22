@@ -29,7 +29,8 @@
     "foundations": "foundations",
     "use": "use",
     "contact": "contact",
-    "positioning": "positioning"
+    "positioning": "positioning",
+    "legal": "legal-notice"
   },
   "nav": {
     "home": "Home",
@@ -42,7 +43,8 @@
     "close": "Close",
     "theme": "Switch theme",
     "switchLang": "Français",
-    "positioning": "Positioning"
+    "positioning": "Positioning",
+    "legal": "Legal notice"
   },
   "levels": [
     {
@@ -1038,5 +1040,52 @@
       ],
       "cta": "Read the scientific status"
     }
+  },
+  "legal": {
+    "eyebrow": "Information",
+    "title": "Legal notice",
+    "lead": "Who publishes this site, who hosts it, and what happens to its visitors' data.",
+    "updated": "Updated on 22 December 2026",
+    "sections": [
+      {
+        "title": "Publisher",
+        "body": [
+          "CreaComp is published by Maxime Hébert, a private individual, who is also the publication director.",
+          "Contact: {email}"
+        ]
+      },
+      {
+        "title": "Hosting",
+        "body": [
+          "GitHub, Inc. (GitHub Pages service), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States."
+        ]
+      },
+      {
+        "title": "Content",
+        "body": [
+          "The framework is published under a Creative Commons Attribution–ShareAlike 4.0 licence. Photographs come from Unsplash and are credited to their authors.",
+          "CreaComp is neither a product nor a publication of the European Union."
+        ]
+      },
+      {
+        "title": "Audience measurement",
+        "body": [
+          "Visits are counted with Umami, a tool installed on a server the publisher rents from Hostinger. It records the page viewed, the referring site, language, device type and country, sets no cookies and is not used for advertising.",
+          "Your choice of light or dark theme is kept in your browser and sent to no one. GitHub may keep technical connection logs, including IP addresses."
+        ]
+      },
+      {
+        "title": "Contact form",
+        "body": [
+          "Your name, email address, organisation, subject and message travel through the Web3Forms relay, which hands them to {email}. They are used only to reply to you."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "body": [
+          "To access, correct or delete your data, write to {email}. You may also lodge a complaint with the French data protection authority, the CNIL (cnil.fr)."
+        ]
+      }
+    ]
   }
 }

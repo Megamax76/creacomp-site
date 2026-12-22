@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site, other, alternatePath, path, type Lang, type PageKey } from '../lib/i18n';
+import { site, other, alternatePath, type Lang, type PageKey } from '../lib/i18n';
 import { siteUrl, umamiScriptUrl, umamiWebsiteId } from '../config';
 
 interface Props {
@@ -13,14 +13,25 @@ interface Props {
   /** Code d'une entrée du référentiel, pour que le sélecteur de langue vise sa jumelle. */
   code?: string;
   accent?: string;
+  /** Données structurées schema.org de la page, sans `@context`. */
+  structured?: Record<string, unknown>;
 }
 
-const { lang, page, title, description, code, accent = 'petrole' } = Astro.props;
+const { lang, page, title, description, code, accent = 'petrole', structured } = Astro.props;
 const s = site(lang);
 const pageTitle = title ? `${title} · ${s.meta.name}` : `${s.meta.name} — ${s.meta.tagline}`;
 const pageDescription = description ?? s.meta.description;
 const alternate = alternatePath(lang, page, code);
 const self = Astro.url.pathname;
+
+// Google n'accepte que des adresses complètes dans `hreflang`. Sans nom de
+// domaine arrêté, on garde les chemins relatifs, comme partout ailleurs.
+const absolute = (href: string) => (siteUrl ? new URL(href, siteUrl).href : href);
+
+// Bloc de données, non exécuté : la politique de sécurité ne s'y applique pas.
+// `<` est échappé pour qu'aucun texte ne puisse refermer la balise.
+const jsonLd =
+  structured && JSON.stringify({ '@context': 'https://schema.org', ...structured }).replace(/</g, '\\u003c');
 
 // La carte sociale est une image absolue ou rien : les robots des réseaux ne
 // résolvent pas les chemins relatifs. Elle n'apparaît donc qu'une fois le nom
@@ -44,10 +55,12 @@ const umami = umamiScriptUrl.trim() && umamiWebsiteId.trim() ? { src: umamiScrip
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="author" content={s.meta.author} />
-    <link rel="alternate" hreflang={lang} href={self} />
-    <link rel="alternate" hreflang={other(lang)} href={alternate} />
-    <link rel="alternate" hreflang="x-default" href={path('fr', 'home')} />
+    <link rel="alternate" hreflang={lang} href={absolute(self)} />
+    <link rel="alternate" hreflang={other(lang)} href={absolute(alternate)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(lang === 'fr' ? self : alternate)} />
     {siteUrl && <link rel="canonical" href={new URL(self, siteUrl).href} />}
+    {siteUrl && <meta property="og:url" content={new URL(self, siteUrl).href} />}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />

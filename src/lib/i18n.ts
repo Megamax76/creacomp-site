@@ -10,7 +10,8 @@ export type PageKey =
   | 'foundations'
   | 'positioning'
   | 'use'
-  | 'contact';
+  | 'contact'
+  | 'legal';
 
 export const langs: Lang[] = ['fr', 'en'];
 

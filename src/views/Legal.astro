@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, type Lang } from '../lib/i18n';
+import { contactEmail } from '../config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const l = site(lang).legal;
+---
+
+<Base lang={lang} page="legal" title={l.title} description={l.lead}>
+  <section class="head">
+    <div class="wrap">
+      <p class="eyebrow">{l.eyebrow}</p>
+      <h1 class="head__title">{l.title}</h1>
+      <p class="lead">{l.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        {
+          l.sections.map((section) => (
+            <>
+              <h2 class="legal__title">{section.title}</h2>
+              {section.body.map((text) => {
+                const [before, after] = text.split('{email}');
+                return (
+                  // Sur une ligne : un retour laisserait une espace avant le point.
+                  // prettier-ignore
+                  <p>{before}{after !== undefined && <a href={`mailto:${contactEmail}`}>{contactEmail}</a>}{after}</p>
+                );
+              })}
+            </>
+          ))
+        }
+        <p class="legal__date">{l.updated}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(2.8rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .head__title { font-size: var(--step-4); max-width: 16ch; margin-bottom: 1.1rem; }
+  .prose > .legal__title { font-size: var(--step-1); margin-top: 2.2em; }
+  .prose > .legal__title:first-child { margin-top: 0; }
+  .prose > .legal__title + p { margin-top: 0.5em; }
+  .prose > .legal__date { margin-top: 3em; font-size: 0.86rem; color: var(--ink-faint); }
+</style>

@@ -51,7 +51,7 @@ const links: { key: PageKey; label: string }[] = [
   </div>
 
   <div class="wrap footer__base">
-    <p>{s.footer.credit}</p>
+    <p>{s.footer.credit} · <a href={path(lang, 'legal')}>{s.nav.legal}</a></p>
     <p class="footer__counts">
       {s.counts.rubrics} · {s.counts.competences} · {s.counts.threads} · {s.counts.descriptors}
     </p>
@@ -121,5 +121,7 @@ const links: { key: PageKey; label: string }[] = [
     color: var(--ink-faint);
     font-size: 0.82rem;
   }
+  .footer__base a { color: inherit; }
+  .footer__base a:hover { color: var(--accent); }
   .footer__counts { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.02em; }
 </style>

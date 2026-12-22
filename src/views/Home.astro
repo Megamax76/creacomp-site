@@ -6,6 +6,7 @@ import LevelCards from '../components/LevelCards.astro';
 import PageToc from '../components/PageToc.astro';
 import Specimen from '../components/Specimen.astro';
 import { site, path, type Lang } from '../lib/i18n';
+import { siteUrl } from '../config';
 import { image, credit, creditSource } from '../lib/images';
 
 interface Props {
@@ -15,6 +16,21 @@ interface Props {
 const { lang } = Astro.props;
 const s = site(lang);
 const home = s.home;
+
+// Le référentiel, tel qu'un moteur de recherche le lit : un ensemble de termes
+// définis, ouvert, avec son auteur et sa licence. Rien qui prétende à une
+// validation ou à une certification.
+const structured = {
+  '@type': 'DefinedTermSet',
+  name: s.meta.name,
+  alternateName: s.meta.subtitle,
+  description: s.meta.description,
+  url: siteUrl ? new URL(path(lang, 'home'), siteUrl).href : undefined,
+  inLanguage: s.locale,
+  version: s.meta.version,
+  license: s.meta.licenseUrl,
+  author: { '@type': 'Person', name: s.meta.author },
+};
 
 // La carte d'identité du document remplace les compteurs : c'est le repère
 // qu'attend un lecteur institutionnel, et il se déduit entièrement des méta.
@@ -44,7 +60,7 @@ const heroAlt =
     : "Two silhouettes against the light: a hand holds a filter in front of a photographer's lens, in blue and magenta beams.";
 ---
 
-<Base lang={lang} page="home">
+<Base lang={lang} page="home" structured={structured}>
   <!-- En-tête du document -->
   <section class="hero">
     <div class="wrap hero__inner">

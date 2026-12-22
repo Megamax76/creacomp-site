@@ -26,7 +26,7 @@ depuis `main`, est maintenue. Il n'y a pas de branches de support.
 Le site est **entièrement statique** : aucun serveur applicatif, aucune base de
 données, aucune session, aucun cookie, aucun compte, aucune donnée saisie par un
 visiteur — sauf, si le formulaire de contact est activé, ce qu'un visiteur y
-écrit, qui part directement chez Formspree.
+écrit, qui part directement chez Web3Forms.
 
 Les classes de failles habituelles — injection SQL, exécution de code à
 distance, contournement d'authentification, élévation de privilèges — **n'ont

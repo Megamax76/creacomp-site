@@ -29,7 +29,8 @@
     "foundations": "cadre",
     "use": "utiliser",
     "contact": "contact",
-    "positioning": "positionnement"
+    "positioning": "positionnement",
+    "legal": "mentions-legales"
   },
   "nav": {
     "home": "Accueil",
@@ -42,7 +43,8 @@
     "close": "Fermer",
     "theme": "Changer de thème",
     "switchLang": "English",
-    "positioning": "Positionnement"
+    "positioning": "Positionnement",
+    "legal": "Mentions légales"
   },
   "levels": [
     {
@@ -1038,5 +1040,52 @@
       ],
       "cta": "Lire le statut scientifique"
     }
+  },
+  "legal": {
+    "eyebrow": "Informations",
+    "title": "Mentions légales",
+    "lead": "Qui édite ce site, qui l'héberge, et ce qu'il advient des données de ses visiteurs.",
+    "updated": "Mise à jour le 22 décembre 2026",
+    "sections": [
+      {
+        "title": "Éditeur",
+        "body": [
+          "CreaComp est édité par Maxime Hébert, personne physique, directeur de la publication.",
+          "Contact : {email}"
+        ]
+      },
+      {
+        "title": "Hébergeur",
+        "body": [
+          "GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."
+        ]
+      },
+      {
+        "title": "Contenu",
+        "body": [
+          "Le référentiel est publié sous licence Creative Commons Attribution – Partage dans les mêmes conditions 4.0. Les photographies viennent d'Unsplash et portent le nom de leur auteur.",
+          "CreaComp n'est ni un produit ni une publication de l'Union européenne."
+        ]
+      },
+      {
+        "title": "Mesure d'audience",
+        "body": [
+          "Les visites sont comptées avec Umami, un outil installé sur un serveur loué par l'éditeur chez Hostinger. Il relève la page vue, sa provenance, la langue, le type d'appareil et le pays, ne dépose aucun cookie et ne sert pas à la publicité.",
+          "Le choix du thème clair ou sombre est gardé dans votre navigateur et n'est transmis à personne. GitHub peut conserver des journaux techniques de connexion, dont l'adresse IP."
+        ]
+      },
+      {
+        "title": "Formulaire de contact",
+        "body": [
+          "Votre nom, votre adresse électronique, votre organisation, l'objet et votre message transitent par le relais Web3Forms, qui les remet à {email}. Ils ne servent qu'à vous répondre."
+        ]
+      },
+      {
+        "title": "Vos droits",
+        "body": [
+          "Pour accéder à vos données, les faire corriger ou les faire effacer, écrivez à {email}. Vous pouvez aussi saisir la CNIL (cnil.fr)."
+        ]
+      }
+    ]
   }
 }

@@ -13,6 +13,7 @@ import {
   type Lang,
   type Entry,
 } from '../lib/i18n';
+import { siteUrl } from '../config';
 
 interface Props {
   lang: Lang;
@@ -30,6 +31,16 @@ const previous = index > 0 ? all[index - 1] : undefined;
 const next = index < all.length - 1 ? all[index + 1] : undefined;
 
 const citation = citationOf(lang, entry);
+
+const structured = {
+  '@type': 'DefinedTerm',
+  termCode: entry.code,
+  name: entry.title,
+  description: entry.definition,
+  inLanguage: s.locale,
+  url: siteUrl ? new URL(entryPath(lang, entry.slug), siteUrl).href : undefined,
+  inDefinedTermSet: siteUrl ? new URL(path(lang, 'home'), siteUrl).href : undefined,
+};
 const heading = rubric ? `${s.ui.competence} ${entry.code}` : `${s.ui.thread} ${entry.code}`;
 
 // La figure de la rubrique, déclinée par le code : même famille, silhouette propre.
@@ -42,6 +53,7 @@ const motifVariant = rubric ? entry.code : undefined;
 <Base
   lang={lang}
   page="framework"
+  structured={structured}
   title={`${entry.code} ${entry.title}`}
   description={entry.definition}
   code={entry.code}
